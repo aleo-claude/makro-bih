@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8">
+<title>Kako nastaje novac</title>
+<meta name="claude:search" content="Interaktivna lekcija na hrvatskom o stvaranju novca, kvantitativnom popuštanju (QE) i tiskanju novca, objašnjena T-kontima. Student bira jedan od sedam slučajeva, predviđa ishod, prolazi knjiženja korak po korak uz obrazloženje svakog računa i rješava zadatke. Plavo zaglavlje, bijela podloga, T-konta s blokovima.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Spectral:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceef6);--mut:light-dark(#555b68,#a6acbd);--line:light-dark(#d5d9e2,#33374a);--soft:light-dark(#f1f3f8,#171a29);--blue:light-dark(#1d2bd8,#8f9bff);--field:light-dark(#1d2bd8,#1a2399);--ok:light-dark(#0b6b3a,#6fd6a0);--no:light-dark(#b3261e,#ff9a92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(27px,3.6vw,38px)}h3{font-size:21px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+button{font:600 16px/1.25 Inter,Arial,sans-serif;min-height:44px;padding:9px 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:3px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.main{background:var(--field);border-color:var(--field);color:#fff}button:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--field);color:#fff}
+header .in{display:grid;gap:18px}header p{max-width:62ch;margin:0;font-size:17px}
+#tabs{display:flex;flex-wrap:wrap;gap:8px}
+#tabs button{background:transparent;color:#fff;border-color:#ffffff80}#tabs button[aria-pressed=true]{background:#fff;color:#14110f;border-color:#fff}
+header button:focus-visible{outline-color:#fff}
+</style>
+<header class="band"><div class="in">
+<h1>Kako nastaje novac</h1>
+<p>Sedam slučajeva iz kojih se vidi kada novac nastaje, a kada samo promijeni ruke. Odaberite slučaj, predvidite ishod i pratite svako knjiženje na T-kontima.</p>
+<div id="tabs" role="group" aria-label="Slučajevi"></div>
+</div></header>
+
+<style>
+#lab{padding-top:clamp(22px,3vw,36px)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+#say{min-height:120px}#say h2{margin-bottom:10px}#say p{font-size:17px}
+#m{display:grid;gap:12px}#m div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;border-top:2px solid var(--ink);padding-top:6px}
+#m b{font:600 27px/1 Spectral,Georgia,serif}#m small{color:var(--mut);font-size:14px;grid-column:1/-1}
+.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 22px}.nav span{color:var(--mut)}
+#ask{background:var(--soft);padding:16px 18px;margin-top:4px}#ask fieldset{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}#ask legend{float:left;width:100%;font-weight:600;margin-bottom:6px}
+#ask button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#acc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
+.t{transition:opacity .2s}.t.same{opacity:.45}
+.t h3{text-align:center;padding-bottom:7px;border-bottom:3px solid var(--ink)}
+.t .s{display:grid;grid-template-columns:1fr 1fr;min-height:150px}
+.t .s>div{padding:8px 10px 10px}.t .s>div:first-child{border-right:3px solid var(--ink);padding-left:0}.t .s>div:last-child{padding-right:0}
+.t small{color:var(--mut);font-size:13px}
+.r{margin:7px 0}.r span{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 6px;font-size:14px;line-height:1.3}
+.r em{font-style:normal;font-weight:700;color:var(--blue)}
+.k{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.k i{width:17px;height:17px;border:2px solid var(--c);background:var(--c)}
+.k i.n{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--blue);animation:in .4s;margin:2px 3px}.k i.g{background:transparent;border-style:dashed;opacity:.75}
+@keyframes in{from{transform:scale(.2)}}
+.D{--c:light-dark(#1d2bd8,#8f9bff)}.R{--c:light-dark(#14110f,#eceef6)}.T{--c:light-dark(#8790a3,#7d869c)}.K{--c:light-dark(#c2410c,#ff9b66)}.A{--c:light-dark(#b7bdca,#535a70)}.G{--c:light-dark(#0f766e,#5fd0c5)}.F{--c:light-dark(#a16207,#e5b84b)}
+.net{border-top:1px solid var(--line);padding-top:5px;font-size:14px;display:flex;justify-content:space-between}
+#hid{display:none}
+.why{background:var(--soft);padding:10px 12px;margin:8px 0 0;font-size:15px;line-height:1.45}#say .z{border-top:2px solid var(--blue);padding-top:10px}
+@media(max-width:940px){#acc{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.top{grid-template-columns:1fr}#m{grid-template-columns:repeat(3,minmax(0,1fr))}#m div{display:block;font-size:14px;line-height:1.25}#m b{display:block;font-size:24px;margin:5px 0}#m small{display:block;font-size:13px}}
+@media(max-width:540px){#acc{grid-template-columns:1fr}.step .same{display:none}.step+#hid{display:block;color:var(--mut);margin-top:14px}}
+</style>
+<main>
+<section id="lab" class="band"><div class="in">
+<div class="top"><div id="say" aria-live="polite"></div><div id="m"></div></div>
+<div class="nav"><button id="prev">Natrag</button><button id="next" class="main">Dalje</button><span id="pos"></span></div>
+<div id="acc"></div><p id="hid">Računi koji se u ovom koraku ne mijenjaju su skriveni.</p>
+<p style="margin-top:22px;color:var(--mut);font-size:15px">Lijevo je imovina, desno obveze. Jedan blok vrijedi 1.000. Uokviren blok je upravo dodan, a iscrtkani upravo nestao. Ispod svakog računa koji se mijenja piše zašto je tako knjižen. Bilance su izmišljene i pojednostavljene.</p>
+</div></section>
+
+<style>
+#cmp{background:var(--soft)}#bars{display:grid;gap:0;margin-top:20px}
+.b{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:16px;align-items:center;border-top:1px solid var(--line);padding:9px 0}
+.b.h{border:0;font-weight:600;font-size:14px;line-height:1.25}.b button{all:unset;cursor:pointer;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:flex;align-items:center}.b button:focus-visible{outline:3px solid var(--blue)}
+.v{display:flex;align-items:center;gap:8px;font-weight:600;font-variant-numeric:tabular-nums}.v i{height:20px;background:var(--c)}
+@media(max-width:600px){.b{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,.8fr));gap:8px;font-size:14px}.b.h{font-size:13px;hyphens:auto}.v i{display:none}}
+</style>
+<section id="cmp" class="band"><div class="in">
+<h2>Tko kupi obveznicu, odlučuje hoće li novac nastati</h2>
+<p style="margin-top:12px">Promjena nakon svakog slučaja, u blokovima od 1.000. Kliknite slučaj da ga ponovno otvorite.</p>
+<div id="bars"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin-top:22px}.two h3{border-top:3px solid var(--ink);padding-top:12px;margin-bottom:8px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="in">
+<h2>Zašto 2008. i 2020. nisu bile iste</h2>
+<div class="two">
+<div><h3>2008. do 2014: najviše slučaj 2</h3><p>Fed je bilancu povećao za oko 3,5 bilijuna dolara, a novac je uglavnom ostao u pričuvama. Gotovina banaka narasla je s oko 3% na 15% imovine. Banke su ojačale, ali depoziti građana nisu naglo porasli.</p></div>
+<div><h3>2020: najviše slučaj 5</h3><p>Država je slala novac izravno kućanstvima i tvrtkama, a Fed je istodobno kupio oko 2 bilijuna dolara državnih obveznica. Zato su zajedno skočili državni transferi, depoziti i bilanca Feda.</p></div>
+</div>
+<p style="color:var(--mut);font-size:15px">Iznosi su zaokruženi. Podjela na „slučajeve“ je pojednostavljenje za nastavu.</p>
+</div></section>
+
+<section class="band" style="background:var(--field);color:#fff"><div class="in">
+<h2>A u Bosni i Hercegovini?</h2>
+<div class="two" style="--ink:#fff">
+<div><h3>Ne može</h3><p>Slučajevi 2, 3 i 5. Centralna banka BiH radi kao valutni odbor: ne kreditira vladu i ne kupuje njezine obveznice, a domaći novac mora imati devizno pokriće.</p></div>
+<div><h3>Može</h3><p>Slučajevi 1, 4 i 6: krediti banaka te obveznice koje kupe građani ili banke. Pričuve rastu kad u zemlju uđu devize, a to pokazuje slučaj 7.</p></div>
+</div>
+<p style="margin:6px 0 0;font-size:18px;font-weight:600">Zato deficit u BiH netko mora stvarno financirati. Fiskalna strategija preuzima teret koji drugdje dijeli središnja banka.</p>
+</div></section>
+
+<style>
+#ex{display:grid;grid-template-columns:1fr 1fr;gap:32px 48px;margin-top:22px}.e{border-top:3px solid var(--ink);padding-top:12px}
+.c{display:grid;gap:8px;margin:10px 0}.c button{text-align:left;font-weight:500}.c button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.c button.ok{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}.c button.no{border-color:var(--no);box-shadow:inset 0 0 0 2px var(--no)}
+.o{margin-top:10px;min-height:1.5em}@media(max-width:720px){#ex{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="in">
+<h2>Proknjižite sami</h2>
+<p style="margin-top:12px">U svakom zadatku točna su dva knjiženja. Označite ih pa provjerite.</p>
+<div id="ex"></div>
+<p id="score" style="margin-top:22px;font-weight:600" aria-live="polite"></p>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="in">
+<h2>Oko čega se stručnjaci ne slažu</h2>
+<div class="two">
+<div><h3>Je li QE „tiskanje novca“?</h3><p>Dio stručnjaka smatra da QE sam po sebi uglavnom jača banke, ali da uz velik deficit doista stvara novac koji dođe do ljudi. Drugi odgovaraju da su QE i državna potrošnja dvije odvojene odluke te da je QE samo zamjena jedne imovine za drugu.</p></div>
+<div><h3>Što T-konto ne pokazuje</h3><p>Ne pokazuje hoće li ljudi novac potrošiti, kako će reagirati kamate i cijene ni koliko će banke željeti kreditirati. Više depozita nije isto što i inflacija: ovisi o potrošnji i o tome može li proizvodnja pratiti potražnju.</p></div>
+</div>
+<p style="font-size:15px"><b>Izrađeno po uzoru na članak Lyn Alden</b> <a href="https://www.lynalden.com/money-printing/">Banks, QE, and Money-Printing</a> (2020.), iz kojeg potječu slučajevi 1 do 6 i iznosi. Primjeri su prerađeni, a početne bilance, obrazloženja, slučaj 7 i zadaci dodani su za nastavu. Drugo mišljenje: <a href="https://themonetaryfrontier.substack.com/p/comparing-our-qe-framework-to-lyn">usporedba dvaju pristupa QE-u</a>.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),N={D:'Depozit',R:'Pričuve',T:'Obveznice',K:'Kredit',A:'Automobil',G:'Račun države',F:'Devize'};
+const W=[['cb','Središnja banka'],['gov','Država'],['bm','Marijina banka'],['bs','Sarina banka'],['m','Marija'],['s','Sara']];
+const S0={cb:[{T:3},{R:3,G:0}],gov:[{G:0},{T:8}],bm:[{R:1,T:1},{D:2}],bs:[{R:2,T:2},{D:4}],m:[{D:2},{}],s:[{D:4,T:2,A:1},{}]};
+/* knjiženje: "račun strana stavka iznos"; a = imovina, o = obveza */
+const C=[
+{id:'kredit',n:'Kredit banke',w:'Marija želi kupiti Sarin automobil za 1.000 i traži kredit.',res:2,q:[1,0],st:[
+ ['Banka upiše kredit i depozit','Banka ne uzima novac od drugog štediše. U istom trenutku upiše Marijin dug kao svoju imovinu i Marijin depozit kao svoju obvezu. Nastao je novi depozit.','bm a K 1,bm o D 1,m a D 1,m o K 1'],
+ ['Marija plati automobil','Depozit prelazi u Sarinu banku. Banke se međusobno namire pričuvama. Ukupne pričuve ostaju iste, samo su promijenile banku.','m a D -1,m a A 1,s a D 1,s a A -1,bm o D -1,bm a R -1,bs o D 1,bs a R 1'],
+ ['Otplata briše novac','Marija vrati kredit svojim depozitom. Nestaju i dug i depozit. Novac nastao kreditom nestaje otplatom.','m a D -1,m o K -1,bm o D -1,bm a K -1']]},
+{id:'qe-banke',n:'QE: kupnja od banaka',w:'Središnja banka provodi kvantitativno popuštanje i kupuje obveznice koje drže banke.',res:1,q:[0,1],st:[
+ ['Obveznice se zamijene za pričuve','Središnja banka stvori 2.000 novih pričuva i njima plati bankama. Bankama se promijeni sastav imovine, a ne njezin iznos. Na računima Marije i Sare nema promjene.','cb a T 2,cb o R 2,bm a T -1,bm a R 1,bs a T -1,bs a R 1']]},
+{id:'qe-gradani',n:'QE: kupnja od građana',w:'Središnja banka kupuje obveznicu koju drži Sara, a ne banka.',res:2,q:[1,1],st:[
+ ['Sara proda obveznicu preko banke','Banka preuzme obveznicu i Sari upiše depozit. Sara nije bogatija: obveznicu je zamijenila za novac na računu.','s a T -1,s a D 1,bs a T 1,bs o D 1'],
+ ['Banka je proda središnjoj banci','Središnja banka plati novim pričuvama. Sada su porasli i depoziti i pričuve.','bs a T -1,bs a R 1,cb a T 1,cb o R 1']]},
+{id:'deficit-stedisa',n:'Deficit: kupuje štediša',w:'Država želi isplatiti po 1.000 Mariji i Sari. Obveznice kupuje Sara svojim depozitom.',res:2,q:[0,0],st:[
+ ['Sara kupi nove obveznice','Njezin depozit se smanji, a novac preko pričuva prijeđe na račun države kod središnje banke.','s a D -2,s a T 2,bs o D -2,bs a R -2,cb o R -2,cb o G 2,gov a G 2,gov o T 2'],
+ ['Država isplati pomoć','Novac se vraća na račune. Ukupno ga ima kao na početku: preraspodijeljen je, a nije stvoren.','gov a G -2,cb o G -2,cb o R 2,bm a R 1,bm o D 1,bs a R 1,bs o D 1,m a D 1,s a D 1']]},
+{id:'deficit-sredisnja',n:'Deficit: kupuje središnja banka',w:'Ista isplata, ali građani ne žele nove obveznice. Banka ih preuzme i odmah proda središnjoj banci.',res:3,q:[1,1],st:[
+ ['Banka kupi obveznice od države','Banka plati pričuvama. Novac čeka na računu države.','bs a R -2,bs a T 2,cb o R -2,cb o G 2,gov a G 2,gov o T 2'],
+ ['Središnja banka ih otkupi','Plaća novim pričuvama, pa banka ponovno ima svoje.','bs a T -2,bs a R 2,cb a T 2,cb o R 2'],
+ ['Država isplati pomoć','Porasli su i depoziti i pričuve. Ovaj spoj deficita i QE-a dio stručnjaka smatra pravim tiskanjem novca, jer novi novac završi kod ljudi.','gov a G -2,cb o G -2,cb o R 2,bm a R 1,bm o D 1,bs a R 1,bs o D 1,m a D 1,s a D 1']]},
+{id:'deficit-banke',n:'Deficit: kupuju banke',w:'Ista isplata, ali obveznice zadrže poslovne banke.',res:2,q:[1,0],st:[
+ ['Banke kupe obveznice','Svaka banka zamijeni 1.000 pričuva za obveznicu.','bm a R -1,bm a T 1,bs a R -1,bs a T 1,cb o R -2,cb o G 2,gov a G 2,gov o T 2'],
+ ['Država isplati pomoć','Pričuve se vrate bankama, a građani dobiju nove depozite. Širi novac je porastao bez ijedne nove pričuve i bez središnje banke.','gov a G -2,cb o G -2,cb o R 2,bm a R 1,bm o D 1,bs a R 1,bs o D 1,m a D 1,s a D 1']]},
+{id:'bih-devize',n:'BiH: priljev deviza',w:'Valutni odbor. Središnja banka drži devize, a ne domaće obveznice. Sara dobije doznaku iz inozemstva.',res:2,q:[1,1],s:{cb:[{F:3},{R:3,G:0}],gov:[{G:0},{T:5}]},st:[
+ ['Banka primi eure','Banka dobije devize, a Sari upiše depozit u domaćoj valuti.','bs a F 1,bs o D 1,s a D 1'],
+ ['Banka ih proda središnjoj banci','Središnja banka izda nove pričuve tek kad je dobila devize. Svaka nova marka ima pokriće.','bs a F -1,bs a R 1,cb a F 1,cb o R 1']]}];
+const Z={"kredit": [[{"bm": "Kredit je imovina banke jer joj Marija duguje novac. Depozit je obveza banke jer ga Marija može potrošiti ili podići. Obje strane rastu jednako, pa kapital ostaje isti.", "m": "Marija ima 1.000 više na računu, ali i 1.000 duga. Nije bogatija, samo može platiti."}, {"m": "Marija zamijeni jednu imovinu za drugu: depozit za automobil. Dug joj ostaje.", "s": "Sara preda automobil i dobije depozit. Vrijednost njezine imovine je ista.", "bm": "Banka Mariji više ne duguje taj depozit, ali mora platiti Sarinoj banci. Plaća pričuvama, jer banke međusobno ne plaćaju depozitima.", "bs": "Banka dobije pričuve i zato Sari upiše depozit iste vrijednosti."}, {"m": "Marija depozitom zatvori dug. Imovina i obveze padnu za isti iznos.", "bm": "Banka više nema potraživanje, ali ni obvezu prema Mariji. Pričuve se ne mijenjaju jer novac nije otišao u drugu banku."}], "Novac je nastao knjiženjem kredita, a ne iz tuđe štednje. Banku ipak ograničavaju kapital, pričuve za plaćanja, propisi i to može li dužnik vratiti kredit."], "qe-banke": [[{"cb": "Obveznice postaju imovina središnje banke. Plaća ih tako da bankama upiše pričuve, a one su njezina obveza.", "bm": "Banka preda obveznicu, a dobije pričuve. Mijenja se samo sastav imovine, pa strana obveza miruje.", "bs": "Ista zamjena kao u Marijinoj banci. Depozit ostaje isti, jer nijedan klijent nije ništa prodao ni primio."}], "Porastao je novac među bankama, a ne novac građana. Zato QE sam po sebi ne mora podići potrošnju. Može sniziti kamate i učiniti banke sigurnijima."], "qe-gradani": [[{"s": "Sara zamijeni obveznicu za depozit. Imovina ima drugi oblik, ali istu vrijednost.", "bs": "Banka dobije obveznicu kao imovinu. Plaća je tako da Sari upiše depozit, pa joj raste i obveza. Tu nastaje novi novac građana."}, {"bs": "Banka zamijeni obveznicu za pričuve. Depozit prema Sari ostaje.", "cb": "Obveznica je nova imovina, a stvorene pričuve nova obveza središnje banke."}], "Depoziti rastu jer je prodavatelj klijent banke, a ne sama banka. Hoće li to utjecati na cijene, ovisi o tome troši li Sara novac ili kupuje drugu imovinu."], "deficit-stedisa": [[{"s": "Sara depozitom kupi obveznice. Umjesto novca na računu ima potraživanje od države.", "bs": "Banka više ne duguje Sari 2.000. U isto vrijeme mora taj iznos pričuvama poslati državi.", "cb": "Ukupne obveze ostaju iste, ali se mijenja vjerovnik: manje pričuva banaka, a više novca na računu države.", "gov": "Država dobije novac na račun i istodobno dug po obveznicama. Zato je razlika nepromijenjena dok novac ne potroši."}, {"gov": "Država troši novac sa svog računa, pa joj se imovina smanji za 2.000. Dug po obveznicama ostaje i nakon što je novac potrošen.", "cb": "Središnja banka ne daje novi novac. Samo prebacuje svoju obvezu: manje duguje državi, a više bankama.", "bm": "Banka primi 1.000 pričuva za Marijinu uplatu. Zato Mariji duguje 1.000 više, što je njezin depozit.", "bs": "Isto vrijedi za Saru: primljene pričuve su imovina banke, a Sarin depozit njezina obveza.", "m": "Marija dobije novac bez duga, pa joj raste neto imovina. Nema knjiženja na strani obveza.", "s": "I Sari raste neto imovina za 1.000, jer pomoć ne mora vratiti."}], "Koliko je depozita nestalo pri kupnji obveznica, toliko se vratilo isplatom. Država je preraspodijelila postojeći novac. Građani ipak imaju veću neto imovinu, jer je država preuzela dug."], "deficit-sredisnja": [[{"bs": "Banka plati obveznice pričuvama. Depoziti građana se ne mijenjaju, jer nitko od njih nije kupac.", "cb": "Pričuve banke prelaze na račun države. Zbroj obveza ostaje isti.", "gov": "Raste i novac na računu i dug po obveznicama."}, {"bs": "Banka proda obveznice i vrati pričuve koje je imala prije kupnje. Bila je samo posrednik.", "cb": "Tu nastaju nove pričuve: središnja banka kupi obveznice i plati ih novom obvezom."}, {"gov": "Država troši novac sa svog računa, pa joj se imovina smanji za 2.000. Dug po obveznicama ostaje i nakon što je novac potrošen.", "cb": "Središnja banka ne daje novi novac. Samo prebacuje svoju obvezu: manje duguje državi, a više bankama.", "bm": "Banka primi 1.000 pričuva za Marijinu uplatu. Zato Mariji duguje 1.000 više, što je njezin depozit.", "bs": "Isto vrijedi za Saru: primljene pričuve su imovina banke, a Sarin depozit njezina obveza.", "m": "Marija dobije novac bez duga, pa joj raste neto imovina. Nema knjiženja na strani obveza.", "s": "I Sari raste neto imovina za 1.000, jer pomoć ne mora vratiti."}], "Nitko od građana nije se odrekao depozita, a isplata je stvorila nove. Porasli su i novac građana i pričuve. Ako proizvodnja ne može pratiti veću potrošnju, posljedica je inflacija."], "deficit-banke": [[{"bm": "Banka zamijeni pričuve za obveznicu. Depozit Marije se ne dira.", "bs": "Ista zamjena: manje pričuva, više obveznica.", "cb": "Pričuve obiju banaka prelaze na račun države.", "gov": "Država dobije 2.000 na račun i 2.000 novog duga."}, {"gov": "Država troši novac sa svog računa, pa joj se imovina smanji za 2.000. Dug po obveznicama ostaje i nakon što je novac potrošen.", "cb": "Središnja banka ne daje novi novac. Samo prebacuje svoju obvezu: manje duguje državi, a više bankama.", "bm": "Banka primi 1.000 pričuva za Marijinu uplatu. Zato Mariji duguje 1.000 više, što je njezin depozit.", "bs": "Isto vrijedi za Saru: primljene pričuve su imovina banke, a Sarin depozit njezina obveza.", "m": "Marija dobije novac bez duga, pa joj raste neto imovina. Nema knjiženja na strani obveza.", "s": "I Sari raste neto imovina za 1.000, jer pomoć ne mora vratiti."}], "Banke su obveznice platile pričuvama koje su im se vratile čim je država potrošila novac. Ostali su novi depoziti. Učinak nalikuje kreditu, samo je dužnik država."], "bih-devize": [[{"bs": "Devize su nova imovina banke. Sari za njih duguje protuvrijednost u markama, pa raste depozit.", "s": "Sara dobije novac iz inozemstva bez duga, pa joj raste neto imovina."}, {"bs": "Banka zamijeni devize za pričuve kod središnje banke. Obveza prema Sari ostaje.", "cb": "Devize ulaze u imovinu, a pričuve u obveze. Obje strane rastu jednako, pa je domaći novac i dalje pokriven devizama."}], "U valutnom odboru pričuve ne nastaju odlukom o kupnji domaćih obveznica, nego dolaskom deviza. Kad devize odlaze iz zemlje, isti se postupak odvija obrnuto i pričuve padaju."]};
+const start=c=>structuredClone({...S0,...c.s}),post=(b,x)=>{x.split(',').forEach(e=>{const[w,s,k,n]=e.split(' '),o=b[w][s=='a'?0:1];o[k]=(o[k]||0)+ +n});return b};
+const at=(c,k)=>c.st.slice(0,k).reduce((b,s)=>post(b,s[2]),start(c));
+const sum=o=>Object.values(o).reduce((a,b)=>a+b,0),net=(b,w)=>sum(b[w][0])-sum(b[w][1]);
+const tot=b=>[(b.bm[1].D||0)+(b.bs[1].D||0),(b.bm[0].R||0)+(b.bs[0].R||0),net(b,'m')+net(b,'s')];
+const f=n=>(n*1000).toLocaleString('de-DE').replace('-','−'),d=n=>(n>0?'+':'')+f(n),word=n=>n>0?'rastu':n<0?'padaju':'ostaju isti';
+let i=0,k=0,p=[null,null];
+const side=(o,q)=>[...new Set([...Object.keys(q),...Object.keys(o)])].filter(x=>o[x]||q[x]).map(x=>{const n=o[x]||0,z=n-(q[x]||0),keep=Math.min(n,n-z);
+ return `<div class="r ${x}"><span>${N[x]} <b>${f(n)}${z?` <em>${d(z)}</em>`:''}</b></span><div class="k">${'<i></i>'.repeat(keep)}${z>0?'<i class="n"></i>'.repeat(z):'<i class="g"></i>'.repeat(-z)}</div></div>`}).join('');
+function draw(){
+ const c=C[i],b=at(c,k),q=at(c,Math.max(0,k-1)),a=tot(b),z=tot(start(c)),L=c.st.length;
+ $('tabs').innerHTML=C.map((x,j)=>`<button data-i="${j}" aria-pressed="${j==i}">${j+1}. ${x.n}</button>`).join('');
+ const lab=['Depoziti građana','Pričuve banaka','Neto imovina građana'],sub=['novac kojim plaćamo','novac među bankama','imovina minus dugovi'];
+ $('m').innerHTML=a.map((n,j)=>`<div><span>${lab[j]}</span><b>${f(n)}</b><small>${n==z[j]?sub[j]:'<strong style="color:var(--blue)">'+d(n-z[j])+'</strong> od početka'}</small></div>`).join('');
+ const opt=['rastu','ostaju isti','padaju'];
+ $('say').innerHTML=k?`<h2>${c.st[k-1][0]}</h2><p>${c.st[k-1][1]}</p>${k==c.res?verdict(c)+'<p class="z"><b>Zaključak.</b> '+Z[c.id][1]+'</p>':''}`:
+ `<h2>${c.n}</h2><p>${c.w}</p><div id="ask">${['Depoziti građana na kraju','Pričuve banaka na kraju'].map((t,j)=>`<fieldset><legend>${t}:</legend>${opt.map((o,v)=>`<button data-p="${j}" data-v="${1-v}" aria-pressed="${p[j]===1-v}">${j&&v==1?'ostaju iste':o}</button>`).join('')}</fieldset>`).join('')}<small>Predvidite, pa kliknite Dalje. Predviđanje možete i preskočiti.</small></div>`;
+ $('acc').className=k?'step':'';
+ $('acc').innerHTML=W.map(([w,n])=>{const same=k&&JSON.stringify(b[w])==JSON.stringify(q[w]),e=net(b,w);
+  return `<article class="t ${same?'same':''}"><h3>${n}</h3><div class="s"><div><small>Imovina</small>${side(b[w][0],q[w][0])}</div><div><small>Obveze</small>${side(b[w][1],q[w][1])}</div></div><div class="net"><span>Razlika (kapital)</span><b>${f(e)}</b></div>${k&&Z[c.id][0][k-1][w]?`<p class="why"><b>Zašto?</b> ${Z[c.id][0][k-1][w]}</p>`:''}</article>`}).join('');
+ $('prev').disabled=!k;$('next').textContent=k<L?'Dalje':i<C.length-1?'Sljedeći slučaj':'Kreni ispočetka';
+ $('pos').textContent=k?`Korak ${k} od ${L}`:'Početno stanje';
+}
+function verdict(c){if(p[0]===null&&p[1]===null)return'';const r=p.map((v,j)=>v===null?null:v===c.q[j]);
+ return '<p>'+['Depoziti','Pričuve'].map((t,j)=>r[j]===null?'':`<b style="color:var(${r[j]?'--ok':'--no'})">${t}: ${r[j]?'točno ste predvidjeli':'predviđanje nije točno, '+(j?word(c.q[j]).replace('isti','iste'):word(c.q[j]))}.</b>`).filter(Boolean).join('<br>')+'</p>'}
+const go=(a,b=0)=>{i=a;k=b;p=[null,null];draw()};
+const hash=()=>{const j=C.findIndex(x=>'#'+x.id==location.hash);if(j>=0&&j!=i)go(j)};
+const open=j=>{go(j);history.replaceState(null,'','#'+C[j].id)};
+$('tabs').onclick=e=>{const j=e.target.dataset.i;if(j){open(+j);$('tabs').children[j].focus()}};
+$('say').onclick=e=>{const x=e.target.dataset;if(x.p){p[x.p]=+x.v;draw();$('say').querySelector(`[data-p="${x.p}"][data-v="${x.v}"]`).focus()}};
+$('next').onclick=()=>{if(k<C[i].st.length){k++;draw()}else open((i+1)%C.length)};
+$('prev').onclick=()=>{k--;draw()};
+addEventListener('hashchange',hash);
+$('bars').innerHTML='<div class="b h"><span>Slučaj</span><span>Depoziti građana</span><span>Pričuve banaka</span><span>Neto imovina građana</span></div>'+C.map((c,j)=>{const z=tot(start(c)),a=tot(at(c,c.res));
+ return `<div class="b"><button data-i="${j}">${j+1}. ${c.n}</button>${a.map((n,x)=>{const v=n-z[x];return `<span class="v ${['D','R','G'][x]}"><i style="width:${v*32}%"></i>${v?'+'+v:'0'}</span>`}).join('')}</div>`}).join('');
+$('bars').onclick=e=>{const j=e.target.dataset.i;if(j){open(+j);$('lab').scrollIntoView()}};
+const E=[
+['Banka odobri Mariji kredit od 1.000. Što knjiži banka?',['Imovina: kredit +1.000','Obveze: depozit +1.000','Imovina: pričuve −1.000','Obveze: obveznice +1.000'],[0,1],'Kredit i depozit nastaju istodobno. Pričuve se pomiču tek kad Marija plati nekome u drugoj banci.'],
+['Središnja banka od poslovne banke kupi obveznicu od 1.000. Što knjiži poslovna banka?',['Imovina: obveznice −1.000','Obveze: depozit +1.000','Imovina: pričuve +1.000','Obveze: kredit +1.000'],[0,2],'To je zamjena imovine. Obveze banke, dakle depoziti građana, ostaju iste.'],
+['Marija otplati kredit od 1.000 svojim depozitom. Što knjiži banka?',['Imovina: pričuve +1.000','Imovina: kredit −1.000','Obveze: depozit −1.000','Obveze: depozit +1.000'],[1,2],'Otplatom nestaju i potraživanje i depozit, pa se količina novca smanjuje.'],
+['Država isplati Sari pomoć od 1.000. Što knjiži Sarina banka?',['Imovina: pričuve +1.000','Imovina: kredit +1.000','Obveze: depozit +1.000','Imovina: obveznice −1.000'],[0,2],'Banka dobije pričuve s računa države i Sari upiše depozit. Je li ukupan novac porastao, ovisi o tome tko je kupio obveznicu.']];
+const X=E.map(()=>({s:[],d:0}));
+function ex(){$('ex').innerHTML=E.map((e,j)=>{const x=X[j],ok=x.d&&x.s.length==2&&e[2].every(v=>x.s.includes(v));
+ return `<div class="e"><h3>${e[0]}</h3><div class="c">${e[1].map((t,v)=>`<button data-j="${j}" data-v="${v}" aria-pressed="${x.s.includes(v)}" class="${x.d?(e[2].includes(v)?'ok':x.s.includes(v)?'no':''):''}">${t}</button>`).join('')}</div><button data-c="${j}" ${x.s.length==2&&!x.d?'':'disabled'}>Provjeri</button> ${x.d?`<button data-r="${j}">Ponovi</button>`:''}<p class="o">${x.d?`<b style="color:var(${ok?'--ok':'--no'})">${ok?'Točno.':'Nije točno.'}</b> ${e[3]}`:''}</p></div>`}).join('');
+ const n=X.filter(x=>x.d).length,g=X.filter((x,j)=>x.d&&E[j][2].every(v=>x.s.includes(v))).length;$('score').textContent=n?`Točno riješeno: ${g} od ${E.length}`:''}
+$('ex').onclick=e=>{const a=e.target.dataset;let s;if(a.v){const x=X[a.j];if(x.d)return;const v=+a.v;x.s=x.s.includes(v)?x.s.filter(y=>y!=v):[...x.s,v].slice(-2);s=`[data-j="${a.j}"][data-v="${v}"]`}else if(a.c){X[a.c].d=1;s=`[data-r="${a.c}"]`}else if(a.r){X[a.r]={s:[],d:0};s=`[data-j="${a.r}"]`}else return;ex();$('ex').querySelector(s).focus()};
+const boot=z=>{if(z&&C[z.i]){i=z.i;k=Math.min(z.k|0,C[i].st.length);p=z.p||p;(z.X||[]).forEach((x,j)=>X[j]&&(X[j]=x))}else{hash()}draw();ex()};
+const h=window.claude?.hot;h?.snapshot?.(()=>({i,k,p,X}));h?.ready?h.ready(boot):boot(h?.data);
+}
+</script>
+</body></html>
