@@ -27,12 +27,13 @@ label{display:block;font-weight:600;margin:18px 0 6px}input{font:16px Inter,Aria
 #res{background:var(--field);color:#fff;padding:22px 24px;margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:center}#res b{font:600 60px/1 Spectral,Georgia,serif}
 .open{background:var(--soft);padding:20px 22px;margin-top:36px}.open p{margin-top:8px}
 footer{color:var(--mut);font-size:15px}
+.send{margin:18px 0 26px}.send p{margin:8px 0}.send textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px;color:inherit;background:transparent;border:1px solid var(--mut);border-radius:6px;resize:vertical}
 @media(max-width:620px){#tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#res{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body>
 <header class="band"><div class="in"><h1>Kvizovi: monetarna i fiskalna strategija</h1><p>Odaberite termin i odgovorite na 5 pitanja. Rezultat i obrazloženja vidite odmah.</p><div id="tabs" role="group" aria-label="Termini"></div></div></header>
 <main class="band"><div class="in" id="app"></div></main>
-<footer class="band"><div class="in"><p>Odgovori se nigdje ne spremaju niti šalju. Ako nastavnik traži rezultat, pošaljite sliku zaslona. Za vježbu knjiženja: <a href="../novac/">Kako nastaje novac</a>.</p></div></footer>
+<footer class="band"><div class="in"><p>Odgovori se nigdje ne spremaju niti šalju. Rezultat nastavnik vidi tek kad ga kopirate i zalijepite u chat. Za vježbu knjiženja: <a href="../novac/">Kako nastaje novac</a>.</p></div></footer>
 <script>
 {
 const Q=[{"t":"Monetarne osnove za fiskalnu strategiju","r":"Zašto je fiskalna strategija u BiH važnija nego u zemlji s vlastitom monetarnom politikom?","q":[{"p":"Zašto središnja banka ne smije biti blagajna vlade?","o":["Jer proračun mora uvijek imati višak","Jer porezi tada postaju nezakoniti","Jer tiskanje novca za proračun vodi u inflaciju","Jer vlada ne smije imati račun u banci"],"c":2,"e":"Kad vlada može računati na tiskanje novca, nestaje pritisak da uredi proračun."},
@@ -69,13 +70,19 @@ const $=i=>document.getElementById(i),L='ABCD',mix=a=>{a=[...a];for(let i=a.leng
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let i=0,name='';
 const fresh=()=>({o:Q[0].q.map(()=>mix([0,1,2,3])),a:[null,null,null,null,null],d:null}),S=Q.map(fresh);
+const msg=s=>{const z=Q[S.indexOf(s)],w=s.a.map((v,j)=>v===z.q[j].c?-1:j).filter(j=>j>=0),h=`${name.trim()?name.trim()+', t':'T'}ermin ${S.indexOf(s)+1}: ${score(s)}/5`;
+ if(!w.length)return h+', sve točno';
+ const f=h+', pogrešno: '+w.map(j=>`${j+1}. pitanje (odgovor: ${z.q[j].o[s.a[j]]})`).join('; ');
+ return f.length<=480?f:h+', pogrešno: '+w.map(j=>j+1+'.').join(', ')+' pitanje'};
+const copy=async()=>{const t=$('tx');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();try{ok=document.execCommand('copy')}catch(e){}}
+ $('cp').textContent=ok?'Kopirano. Sada zalijepite u chat (Ctrl+V).':'Kopiranje nije uspjelo. Označite tekst ispod i kopirajte ga sami.'};
 const score=s=>s.a.filter((v,j)=>v===Q[S.indexOf(s)].q[j].c).length;
 function draw(){
  const z=Q[i],s=S[i],n=s.a.filter(v=>v!==null).length;
  $('tabs').innerHTML=Q.map((q,j)=>`<button data-t="${j}" aria-pressed="${j==i}">Termin ${j+1}<small>${S[j].d?`riješeno: ${score(S[j])} od 5`:q.t}</small></button>`).join('');
  $('app').className='in'+(s.d?' done':'');
  $('app').innerHTML=`<h2 id="h" tabindex="-1">${z.t}</h2>`+
- (s.d?`<div id="res"><b>${score(s)}/5</b><p>${name?`<strong>${esc(name)}</strong><br>`:''}Termin ${i+1}: ${z.t}<br>${s.d}</p></div>`:`<label for="ime">Ime i prezime (samo ako šaljete rezultat)</label><input id="ime" autocomplete="name" maxlength="60" value="${esc(name)}">`)+
+ (s.d?`<div id="res"><b>${score(s)}/5</b><p>${name?`<strong>${esc(name)}</strong><br>`:''}Termin ${i+1}: ${z.t}<br>${s.d}</p></div><div class="send"><button class="main" data-copy="1">Kopiraj rezultat za chat</button><p id="cp" role="status">Zatim ga zalijepite u chat na Google Meetu.</p><textarea id="tx" readonly rows="3" aria-label="Rezultat za chat">${esc(msg(s))}</textarea></div>`:`<label for="ime">Ime i prezime (za rezultat koji šaljete u chat)</label><input id="ime" autocomplete="name" maxlength="60" value="${esc(name)}">`)+
  z.q.map((q,j)=>`<section class="q"><h3>${j+1}. ${q.p}</h3><div class="o">${s.o[j].map((v,x)=>`<button data-q="${j}" data-v="${v}" aria-pressed="${s.a[j]===v}" ${s.d?'disabled':''} class="${s.d?(v===q.c?'ok':s.a[j]===v?'no':''):''}"><span>${L[x]}</span><span>${q.o[v]}${s.d&&v===q.c?' <b style="color:var(--ok)">(točno)</b>':''}${s.d&&s.a[j]===v&&v!==q.c?' <b style="color:var(--no)">(vaš odgovor)</b>':''}</span></button>`).join('')}</div>${s.d?`<p class="why"><b>${s.a[j]===q.c?'Točno.':'Nije točno.'}</b> ${q.e}</p>`:''}</section>`).join('')+
  `<div class="go">${s.d?`<button data-again="1">Ponovi kviz</button>${i<5?'<button class="main" data-next="1">Sljedeći termin</button>':''}`:`<button class="main" id="check" ${n<5?'disabled style="opacity:.45"':''}>Provjeri odgovore</button><span id="n">Odgovoreno: ${n} od 5</span>`}</div>`+
  `<div class="open"><h3>Pitanje za raspravu</h3><p>${z.r}</p><p style="color:var(--mut);font-size:15px">Na predavanju odgovor napišite u chat i pošaljite ga na znak nastavnika.</p></div>`;
@@ -85,7 +92,7 @@ const hash=()=>{const m=/^#termin-([1-6])$/.exec(location.hash);if(m)i=m[1]-1;dr
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.t)};
 $('app').oninput=e=>{if(e.target.id=='ime')name=e.target.value};
 $('app').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=S[i],d=b.dataset;
- if(d.q){s.a[d.q]=+d.v;draw();$('app').querySelector(`[data-q="${d.q}"][data-v="${d.v}"]`).focus({preventScroll:true})}
+ if(d.copy)copy();else if(d.q){s.a[d.q]=+d.v;draw();$('app').querySelector(`[data-q="${d.q}"][data-v="${d.v}"]`).focus({preventScroll:true})}
  else if(b.id=='check'){s.d=new Date().toLocaleString('hr-HR',{dateStyle:'medium',timeStyle:'short'});show(i)}
  else if(d.again){S[i]=fresh();show(i)}else if(d.next)show(i+1)};
 addEventListener('hashchange',hash);hash();
