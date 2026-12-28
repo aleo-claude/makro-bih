@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8">
+<title>Kvizovi: monetarna i fiskalna strategija</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Spectral:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceef6);--mut:light-dark(#555b68,#a6acbd);--line:light-dark(#8b92a1,#565c74);--soft:light-dark(#f1f3f8,#171a29);--blue:light-dark(#1d2bd8,#8f9bff);--field:light-dark(#1d2bd8,#1a2399);--ok:light-dark(#0b6b3a,#6fd6a0);--no:light-dark(#b3261e,#ff9a92)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:22px}
+p{margin:0}a{color:var(--blue)}
+.band{padding:clamp(24px,4vw,48px) max(4vw,16px)}.in{max-width:860px;margin:auto}
+header{background:var(--field);color:#fff}header .in{display:grid;gap:16px}
+button{font:600 16px/1.3 Inter,Arial,sans-serif;min-height:46px;padding:10px 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer}
+button:disabled{cursor:default}button:focus-visible,input:focus-visible,a:focus-visible,h2:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#tabs button{background:transparent;color:#fff;border-color:#ffffff80;text-align:left;font-size:15px}#tabs button[aria-pressed=true]{background:#fff;color:#14110f}
+#tabs small{display:block;font-weight:400;font-size:13px;margin-top:2px}header button:focus-visible{outline-color:#fff}
+label{display:block;font-weight:600;margin:18px 0 6px}input{font:16px Inter,Arial,sans-serif;width:100%;max-width:420px;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink)}
+.q{border-top:3px solid var(--ink);padding-top:14px;margin-top:34px}.o{display:grid;gap:8px;margin-top:14px}
+.o button{text-align:left;font-weight:500;display:grid;grid-template-columns:24px minmax(0,1fr);border-color:var(--line)}
+.o button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.done .o button{background:var(--bg);color:var(--ink)}.done .o .ok{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}.done .o .no{border-color:var(--no);box-shadow:inset 0 0 0 2px var(--no)}
+.why{background:var(--soft);padding:12px 14px;margin-top:10px;font-size:16px}
+.go{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.main{background:var(--field);border-color:var(--field);color:#fff}
+#res{background:var(--field);color:#fff;padding:22px 24px;margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:center}#res b{font:600 60px/1 Spectral,Georgia,serif}
+.open{background:var(--soft);padding:20px 22px;margin-top:36px}.open p{margin-top:8px}
+footer{color:var(--mut);font-size:15px}
+@media(max-width:620px){#tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#res{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<header class="band"><div class="in"><h1>Kvizovi: monetarna i fiskalna strategija</h1><p>Odaberite termin i odgovorite na 5 pitanja. Rezultat i obrazloženja vidite odmah.</p><div id="tabs" role="group" aria-label="Termini"></div></div></header>
+<main class="band"><div class="in" id="app"></div></main>
+<footer class="band"><div class="in"><p>Odgovori se nigdje ne spremaju niti šalju. Ako nastavnik traži rezultat, pošaljite sliku zaslona. Za vježbu knjiženja: <a href="../novac/">Kako nastaje novac</a>.</p></div></footer>
+<script>
+{
+const Q=[{"t":"Monetarne osnove za fiskalnu strategiju","r":"Zašto je fiskalna strategija u BiH važnija nego u zemlji s vlastitom monetarnom politikom?","q":[{"p":"Zašto središnja banka ne smije biti blagajna vlade?","o":["Jer proračun mora uvijek imati višak","Jer porezi tada postaju nezakoniti","Jer tiskanje novca za proračun vodi u inflaciju","Jer vlada ne smije imati račun u banci"],"c":2,"e":"Kad vlada može računati na tiskanje novca, nestaje pritisak da uredi proračun."},
+{"p":"Središnja banka podigne kamatu. Kako to najprije pogodi proračun?","o":["Novi dug postaje skuplji","Stari fiksni dug se povećava","Doprinosi se smanjuju","Stopa PDV-a automatski raste"],"c":0,"e":"Viša kamata poskupljuje novo zaduživanje, a kasnije usporava gospodarstvo i porezne prihode."},
+{"p":"Količina novca raste 8%, proizvodnja 3%, brzina optjecaja miruje. Koliko približno rastu cijene?","o":["3%","5%","11%","8%"],"c":1,"e":"M × V = P × Y, pa je približno 8% − 3% = 5%."},
+{"p":"Po čemu se mandat Feda razlikuje od mandata ECB-a?","o":["Fed određuje porezne stope","Fed odlučuje o proračunu SAD-a","Fed nema cilj stabilnih cijena","Fed ima i cilj najveće zaposlenosti"],"c":3,"e":"ECB prvenstveno čuva stabilnost cijena, a Fed ima dvostruki mandat."},
+{"p":"Zašto je fiskalna strategija važnija u zemlji s valutnim odborom?","o":["Jer su porezi tada zabranjeni","Jer nema vlastite kamatne ni tečajne politike","Jer dug nikada ne može rasti","Jer središnja banka piše proračun"],"c":1,"e":"Stabilizacija gospodarstva ostaje gotovo u cijelosti na proračunu."}]},
+{"t":"Alokacijska funkcija i proračun","r":"Prihodi podbace 5%. Što biste rezali prvo i zašto?","q":[{"p":"Zašto se za BiH gleda konsolidirani proračun?","o":["Jer to traži svaka općina","Jer BiH nema porezne prihode","Jer novac troši više razina vlasti","Jer postoji samo jedan proračun"],"c":2,"e":"Razine se zbrajaju bez međusobnih transfera, da se isti novac ne broji dvaput."},
+{"p":"Prihodi su 940, a rashodi 1.050. Koliki rez vraća deficit na 50?","o":["50","10","110","60"],"c":3,"e":"Deficit je 110. Da ostane 50, rashode treba smanjiti za 60."},
+{"p":"Zašto kod rebalansa najčešće stradaju ulaganja?","o":["Jer se plaće i socijalna davanja teško brzo smanjuju","Jer ulaganja plaća središnja banka","Jer ulaganja nikada nisu korisna","Jer zakon zabranjuje rezanje materijala"],"c":0,"e":"Najveći dio proračuna čine obveze koje se ne mogu brzo mijenjati."},
+{"p":"Što programski proračun pokazuje, a linijski ne?","o":["Datum usvajanja proračuna","Rezultat koji se postiže novcem","Iznos plaća u ustanovi","Broj zaposlenih u ministarstvu"],"c":1,"e":"Linijski kaže na što trošimo, a programski što time postižemo."},
+{"p":"Stigla je samo jedna ponuda na natječaj. Što to znači?","o":["Signal rizika koji treba provjeriti","Da je natječaj nevažeći","Siguran dokaz korupcije","Da je cijena najniža moguća"],"c":0,"e":"Može biti posljedica pisanja uvjeta za jednoga, ali i malog tržišta."}]},
+{"t":"Redistributivna funkcija i porezi","r":"Treba li BiH uvesti nižu stopu PDV-a na hranu? Jedan razlog za i jedan protiv.","q":[{"p":"Tko naplaćuje porez na dohodak u Federaciji BiH?","o":["Centralna banka BiH","Uprava za neizravno oporezivanje","Fiskalno vijeće","Porezna uprava FBiH"],"c":3,"e":"Izravne poreze naplaćuju entitetske porezne uprave."},
+{"p":"Bruto plaća u FBiH je 2.000 KM, doprinosi 31%, odbitak 300 KM. Koliki je porez od 10%?","o":["200 KM","138 KM","108 KM","170 KM"],"c":2,"e":"2.000 − 620 − 300 = 1.080, a 10% od toga je 108 KM."},
+{"p":"Stolar kupi drvo za 100 KM i proda stol za 250 KM, bez PDV-a. Koliko PDV-a uplati (17%)?","o":["25,50 KM","42,50 KM","59,50 KM","17,00 KM"],"c":0,"e":"Izlazni PDV 42,50 minus ulazni 17,00 daje 25,50 KM."},
+{"p":"Kako jedinstvena stopa može dati blagu progresiju?","o":["Zbog trošarina","Zbog višeg PDV-a","Zbog poreza na dobit","Zbog osobnog odbitka"],"c":3,"e":"Odbitak više znači nižim plaćama, pa im je stvarna stopa manja."},
+{"p":"Što od navedenog je preraspodjela kroz javne usluge?","o":["Dječji dodatak u novcu","Besplatna škola","Trošarina na gorivo","Osobni odbitak"],"c":1,"e":"Dodatak je novčano davanje, a odbitak djeluje kroz porez."}]},
+{"t":"Stabilizacijska i razvojna funkcija","r":"Koju biste mjeru prvu donijeli u recesiji i koliko bi trajalo do učinka?","q":[{"p":"Koja je mjera primjer ekspanzivne fiskalne politike?","o":["Rez javnih plaća","Viša kamata središnje banke","Veća javna ulaganja u recesiji","Viša stopa PDV-a"],"c":2,"e":"Ekspanzivna politika povećava potrošnju ili snižava poreze."},
+{"p":"Što je od navedenog automatski stabilizator?","o":["Novi zakon o PDV-u","Jednokratna pomoć umirovljenicima","Odluka o gradnji ceste","Naknada za nezaposlene"],"c":3,"e":"Naknade rastu same čim raste nezaposlenost, bez nove odluke."},
+{"p":"Zašto malo otvoreno gospodarstvo ima mali multiplikator?","o":["Jer dio potrošnje odlazi na uvoz","Jer ljudi ne troše prihod","Jer su porezi zabranjeni","Jer nema javnih rashoda"],"c":0,"e":"Novac potrošen na uvoz ne kruži dalje u domaćem gospodarstvu."},
+{"p":"Zašto diskrecijske mjere često kasne?","o":["Jer djeluju samo u inflaciji","Jer ih donosi ECB","Jer traže odluku, propis i provedbu","Jer ne koštaju ništa"],"c":2,"e":"Od uočavanja problema do učinka prođu mjeseci."},
+{"p":"Što je znak dobrog javnog ulaganja?","o":["Korist kraća od otplate kredita","Trošak održavanja je u proračunu","Potražnja nije izmjerena","Ponuđeno je samo jedno rješenje"],"c":1,"e":"Ulaganje bez novca za održavanje brzo gubi vrijednost."}]},
+{"t":"Fiskalni učinci na poslovanje i tržište","r":"Kako biste pomogli poštenoj tvrtki koja gubi posao od konkurenta na crno?","q":[{"p":"Što znači porezna neutralnost?","o":["Država ne kontrolira porez","Svi plaćaju isti iznos","Porez malo mijenja poslovne odluke","Porez ne donosi prihod"],"c":2,"e":"Neutralan porez prikuplja novac bez iskrivljavanja zdravih odluka."},
+{"p":"Trošak poslodavca je 2.100 KM, neto plaća 1.272 KM. Koliki je porezni klin?","o":["Oko 39%","Oko 31%","Oko 10%","Oko 61%"],"c":0,"e":"(2.100 − 1.272) / 2.100 = 39,4%."},
+{"p":"Kupac nema zamjenu za proizvod. Tko uglavnom nosi porez?","o":["Uvoznik konkurentskog proizvoda","Kupac, kroz višu cijenu","Porezna uprava","Prodavač, kroz manju zaradu"],"c":1,"e":"Teret nosi strana koja se teže prilagodi."},
+{"p":"Kada porezna olakšica iskrivljuje konkurenciju?","o":["Kad traje jednu godinu","Kad je jasno objavljena","Kad je otvorena svima pod istim uvjetima","Kad je skrojena za jednog korisnika"],"c":3,"e":"Povlašteni dobiva prednost koju nije zaslužio na tržištu."},
+{"p":"Kafić nabavi 60 kg kave, troši 7 g po šalici, uz 10% otpada. Koliko kava je približno prodao?","o":["6.000","7.700","8.600","5.000"],"c":1,"e":"60.000 / 7 ≈ 8.571, a umanjeno za 10% otpada ≈ 7.714."}]},
+{"t":"Javni dug i veza s monetarnom strategijom","r":"BiH ima nizak dug. Zašto to nije dovoljno da budemo mirni?","q":[{"p":"Koja je razlika između deficita i duga?","o":["Nema razlike, to su isti pojmovi","Deficit je zbroj obveza, a dug godišnji manjak","Deficit je godišnji manjak, a dug zbroj obveza","Deficit imaju tvrtke, a dug države"],"c":2,"e":"Deficit je tok, a dug stanje."},
+{"p":"Kada dug u postotku BDP-a raste i bez primarnog deficita?","o":["Kad je rast veći od kamate","Kad je inflacija visoka","Kad je kamata jednaka nuli","Kad je kamata veća od nominalnog rasta"],"c":3,"e":"Kamate tada povećavaju dug brže nego što raste gospodarstvo."},
+{"p":"Dug je 40% BDP-a, kamata 8%, rast 2%, primarni deficit 2%. Koliki je dug iduće godine?","o":["Oko 44%","Oko 40%","Oko 50%","Oko 38%"],"c":0,"e":"40 × 1,08 / 1,02 + 2 = 44,4%."},
+{"p":"Zašto Centralna banka BiH ne može pokriti deficit?","o":["Jer nema zaposlenih za to","Jer joj zakon zabranjuje kreditiranje vlade","Jer deficit ne postoji","Jer to radi Porezna uprava"],"c":1,"e":"Uz to domaći novac mora imati devizno pokriće."},
+{"p":"Kako odluka ECB-a stigne do proračuna u BiH?","o":["Kroz EURIBOR i promjenjive kamate","Kroz stopu PDV-a","Kroz osobni odbitak","Ne utječe nikako"],"c":0,"e":"Skuplji krediti ostavljaju manje novca za ostale rashode."}]}];
+const $=i=>document.getElementById(i),L='ABCD',mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let i=0,name='';
+const fresh=()=>({o:Q[0].q.map(()=>mix([0,1,2,3])),a:[null,null,null,null,null],d:null}),S=Q.map(fresh);
+const score=s=>s.a.filter((v,j)=>v===Q[S.indexOf(s)].q[j].c).length;
+function draw(){
+ const z=Q[i],s=S[i],n=s.a.filter(v=>v!==null).length;
+ $('tabs').innerHTML=Q.map((q,j)=>`<button data-t="${j}" aria-pressed="${j==i}">Termin ${j+1}<small>${S[j].d?`riješeno: ${score(S[j])} od 5`:q.t}</small></button>`).join('');
+ $('app').className='in'+(s.d?' done':'');
+ $('app').innerHTML=`<h2 id="h" tabindex="-1">${z.t}</h2>`+
+ (s.d?`<div id="res"><b>${score(s)}/5</b><p>${name?`<strong>${esc(name)}</strong><br>`:''}Termin ${i+1}: ${z.t}<br>${s.d}</p></div>`:`<label for="ime">Ime i prezime (samo ako šaljete rezultat)</label><input id="ime" autocomplete="name" maxlength="60" value="${esc(name)}">`)+
+ z.q.map((q,j)=>`<section class="q"><h3>${j+1}. ${q.p}</h3><div class="o">${s.o[j].map((v,x)=>`<button data-q="${j}" data-v="${v}" aria-pressed="${s.a[j]===v}" ${s.d?'disabled':''} class="${s.d?(v===q.c?'ok':s.a[j]===v?'no':''):''}"><span>${L[x]}</span><span>${q.o[v]}${s.d&&v===q.c?' <b style="color:var(--ok)">(točno)</b>':''}${s.d&&s.a[j]===v&&v!==q.c?' <b style="color:var(--no)">(vaš odgovor)</b>':''}</span></button>`).join('')}</div>${s.d?`<p class="why"><b>${s.a[j]===q.c?'Točno.':'Nije točno.'}</b> ${q.e}</p>`:''}</section>`).join('')+
+ `<div class="go">${s.d?`<button data-again="1">Ponovi kviz</button>${i<5?'<button class="main" data-next="1">Sljedeći termin</button>':''}`:`<button class="main" id="check" ${n<5?'disabled style="opacity:.45"':''}>Provjeri odgovore</button><span id="n">Odgovoreno: ${n} od 5</span>`}</div>`+
+ `<div class="open"><h3>Pitanje za raspravu</h3><p>${z.r}</p><p style="color:var(--mut);font-size:15px">Na predavanju odgovor napišite u chat i pošaljite ga na znak nastavnika.</p></div>`;
+}
+const show=j=>{i=j;history.replaceState(null,'','#termin-'+(j+1));draw();$('h').focus({preventScroll:true});$('h').scrollIntoView({block:'start'})};
+const hash=()=>{const m=/^#termin-([1-6])$/.exec(location.hash);if(m)i=m[1]-1;draw()};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.t)};
+$('app').oninput=e=>{if(e.target.id=='ime')name=e.target.value};
+$('app').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=S[i],d=b.dataset;
+ if(d.q){s.a[d.q]=+d.v;draw();$('app').querySelector(`[data-q="${d.q}"][data-v="${d.v}"]`).focus({preventScroll:true})}
+ else if(b.id=='check'){s.d=new Date().toLocaleString('hr-HR',{dateStyle:'medium',timeStyle:'short'});show(i)}
+ else if(d.again){S[i]=fresh();show(i)}else if(d.next)show(i+1)};
+addEventListener('hashchange',hash);hash();
+}
+</script></body></html>
